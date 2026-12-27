@@ -1,53 +1,19 @@
 {
   "manifest_version": 3,
   "name": "FollowSweep",
-  "version": "0.1.0",
-  "description": "Review and manage your X.com following list with human-in-the-loop unfollow decisions",
-  "permissions": [
-    "storage",
-    "activeTab",
-    "tabs"
-  ],
-  "host_permissions": [
-    "https://x.com/*",
-    "https://twitter.com/*"
-  ],
+  "version": "0.2.0",
+  "description": "Swipe through everyone you follow on X, at your own pace. You confirm every unfollow.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "unlimitedStorage", "tabs"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
   "action": {
-    "default_popup": "popup.html",
-    "default_icon": {
-      "16": "icons/icon16.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
-    }
+    "default_title": "Open FollowSweep",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
   },
-  "background": {
-    "service_worker": "background.js"
-  },
+  "background": { "service_worker": "background.js", "type": "module" },
   "content_scripts": [
-    {
-      "matches": [
-        "https://x.com/*/following",
-        "https://twitter.com/*/following"
-      ],
-      "js": ["content-following.js"],
-      "run_at": "document_idle"
-    },
-    {
-      "matches": [
-        "https://x.com/*",
-        "https://twitter.com/*"
-      ],
-      "js": ["content-profile.js"],
-      "run_at": "document_idle",
-      "exclude_matches": [
-        "https://x.com/*/following",
-        "https://twitter.com/*/following"
-      ]
-    }
+    { "matches": ["https://x.com/*", "https://twitter.com/*"], "js": ["x/inject.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://x.com/*", "https://twitter.com/*"], "js": ["x/content.js"], "run_at": "document_start" }
   ],
-  "icons": {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  }
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
 }

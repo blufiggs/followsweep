@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FollowSweep</title>
+  <link rel="icon" href="../icons/icon48.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1>FollowSweep</h1>
+    <nav role="tablist" aria-label="Views">
+      <button role="tab" data-view="swipe" aria-selected="true">Swipe</button>
+      <button role="tab" data-view="suggest">Suggestions <b id="nSuggest"></b></button>
+      <button role="tab" data-view="queue">To unfollow <b id="nQueue"></b></button>
+      <button role="tab" data-view="all">Everyone</button>
+    </nav>
+    <button id="scan" class="btn">Scan following</button>
+  </header>
+
+  <div id="job" class="job" hidden>
+    <p id="jobText" role="status"></p>
+    <progress id="jobBar" max="1"></progress>
+    <button id="stop" class="btn small">Stop</button>
+  </div>
+  <div id="note" class="note" hidden><p id="noteText" role="status"></p><button id="noteX" class="btn small">Dismiss</button></div>
+
+  <main>
+    <section id="v-swipe" role="tabpanel">
+      <div class="progress"><div class="track"><i id="pKeep"></i><i id="pDrop"></i></div><p id="pText"></p></div>
+      <div class="controls">
+        <label>Show <select id="filter">
+          <option value="all">Everyone</option>
+          <option value="suggested">Suggestions only</option>
+          <option value="notback">Doesn't follow me</option>
+          <option value="mutual">Follows me</option>
+        </select></label>
+        <label>Order <select id="order">
+          <option value="suspicious">Most suspicious first</option>
+          <option value="list">Recently followed first</option>
+          <option value="oldest">Followed longest ago first</option>
+          <option value="quiet">Posts least first</option>
+        </select></label>
+      </div>
+      <div id="deck" class="deck"></div>
+      <div id="actions" class="actions">
+        <button id="undo" class="btn" title="Undo (Z)">Undo</button>
+        <button id="drop" class="btn big drop" title="Unfollow (Left arrow)">Unfollow</button>
+        <button id="later" class="btn" title="Later (Down arrow)">Later</button>
+        <button id="keep" class="btn big keep" title="Keep (Right arrow)">Keep</button>
+        <button id="peek" class="btn" title="Open profile (P)">Profile</button>
+      </div>
+      <p class="keys" id="keys"><kbd>←</kbd> unfollow <kbd>→</kbd> keep <kbd>↓</kbd> later <kbd>Z</kbd> undo <kbd>P</kbd> profile</p>
+    </section>
+
+    <section id="v-suggest" role="tabpanel" hidden>
+      <div class="lead">
+        <p id="checkText"></p>
+        <div class="row"><select id="checkN" aria-label="How many to check"><option>25</option><option>50</option><option>100</option></select>
+        <button id="check" class="btn">Check last posts</button></div>
+      </div>
+      <div class="chips" id="kinds"></div>
+      <div id="suggestList" class="list"></div>
+    </section>
+
+    <section id="v-queue" role="tabpanel" hidden>
+      <div class="lead">
+        <p>A side window opens each profile with X's Unfollow box ready. You click Unfollow, and it moves to the next one. Leave it open and new left swipes join the line.</p>
+        <button id="startUnfollow" class="btn drop">Start unfollowing</button>
+      </div>
+      <div id="queueList" class="list"></div>
+    </section>
+
+    <section id="v-all" role="tabpanel" hidden>
+      <div class="lead">
+        <input id="q" type="search" placeholder="Search name, handle or bio" aria-label="Search">
+        <select id="state" aria-label="Status">
+          <option value="">Any status</option><option value="none">Undecided</option><option value="keep">Kept</option>
+          <option value="later">Later</option><option value="unfollow">To unfollow</option><option value="unfollowed">Unfollowed</option>
+        </select>
+        <button id="csv" class="btn">Export CSV</button>
+        <button id="reset" class="btn">Reset…</button>
+      </div>
+      <div id="allList" class="list"></div>
+    </section>
+  </main>
+
+  <dialog id="resetDlg"><h2>Delete everything FollowSweep saved?</h2><p>This clears your list, choices and progress. It doesn't change anything on X and can't be undone.</p>
+    <form method="dialog"><button class="btn" value="no" autofocus>Cancel</button><button class="btn drop" value="yes">Delete all</button></form></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
